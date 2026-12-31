@@ -1,3 +1,13 @@
+/* One font for the whole page (the platform stylesheet sets none, so page
+   text was Times while buttons were Arial). */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+button, input, select {
+    font-family: inherit;
+}
+
 #wrapper {
     padding-top: 2%;
 }
@@ -9,7 +19,6 @@
 
 .card {
     display: inline-block; 
-    /* font-size: 1.5vw; */
     padding: 1.7%;
     margin: 0.05%;  
     color: white; 
@@ -18,7 +27,7 @@
 
 #legend-comment-wrapper {
     padding-top: 2%;
-    height: 27vh;
+    min-height: 27vh;
 }
 
 .comment-box {
@@ -46,6 +55,17 @@
 }
 
 p,span {
-    font-size: 1.5vw;
     text-align: center;
+}
+
+/* Phones: the platform makes the Observations box 30vw wide (about 120px). */
+@media (max-width: 768px) {
+    .comment-box {
+        width: 96% !important;
+        box-sizing: border-box;
+    }
+    #legend-comment-wrapper {
+        min-height: 0;
+        padding-bottom: 10px;
+    }
 }

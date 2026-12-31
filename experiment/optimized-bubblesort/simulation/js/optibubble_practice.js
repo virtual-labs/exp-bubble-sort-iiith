@@ -90,8 +90,13 @@ function opti_bubble()
   }
   else
   {
-    if(bubble_artefact.finished)
+    // End of a pass. The array is sorted when the pass made no swaps, or when
+    // the pass just finished was the last one (only the first pair was left).
+    if(bubble_artefact.finished || bubble_artefact.end == 0)
     {
+      bubble_artefact.done = true;
+      for(var n = 0; n < bubble_artefact.numOfCards; n++)
+        bubble_artefact.card[n].style.backgroundColor = "grey";
       document.getElementById("ins").innerHTML = "<h3>The sort is complete</h3>";
       document.getElementById("next").style.backgroundColor = "grey";
       document.getElementById("next").disabled = true;
@@ -114,12 +119,13 @@ function check_swap(){
   if(temp == 1)
   {
     swap(bubble_artefact.iterator1, bubble_artefact.iterator2);
+    // Record the swap before moving on, so the end-of-pass check sees it.
+    bubble_artefact.finished = false;
     document.getElementById("ins").innerHTML = "Correct!";
     window[bubble_artefact.fn_name]();
-    compare(bubble_artefact.iterator1, bubble_artefact.iterator2);
+    if(!bubble_artefact.done) compare(bubble_artefact.iterator1, bubble_artefact.iterator2);
   }else
-    document.getElementById("ins").innerHTML = "Incorrect, Think again!";    
-  bubble_artefact.finished = false;
+    document.getElementById("ins").innerHTML = "Incorrect, Think again!";
 };
 
 function check_next(){
@@ -130,7 +136,7 @@ function check_next(){
   {
     document.getElementById("ins").innerHTML = "Correct!";
     window[bubble_artefact.fn_name]();
-    compare(bubble_artefact.iterator1, bubble_artefact.iterator2);
+    if(!bubble_artefact.done) compare(bubble_artefact.iterator1, bubble_artefact.iterator2);
   }
 };
 
@@ -140,6 +146,7 @@ function start_sort()
   document.getElementById("comment-box-smaller").style.visibility = "visible";
   bubble_artefact.action = 1;
   bubble_artefact.finished = true;
+  bubble_artefact.done = false;
   bubble_artefact.comparisons = 0;
   bubble_artefact.swaps = 0;
   bubble_artefact.fn_name = "opti_bubble";

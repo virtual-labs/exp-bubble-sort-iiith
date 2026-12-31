@@ -8,7 +8,7 @@ A sorting algorithm is said to be stable if two objects with equal keys appear i
 
 ### Is Bubble Sort Stable?
 
-Yes, Bubble Sort is a stable sorting algorithm. We swap elements only when A is less than B. If A is equal to B, we do not swap them, hence relative order between equal elements will be maintained.
+Yes, Bubble Sort is a stable sorting algorithm. For two adjacent elements A and B (A before B), we swap them only when A is greater than B. If A is equal to B, we do not swap them, hence relative order between equal elements will be maintained.
 Look at the picture below and keep an eye out for the ordering of 23 and 23*. Note how the original order of these elements is retained throughout the sorting process. The relative positioning of 23 and 23* does not change in the sorted output.
 
 

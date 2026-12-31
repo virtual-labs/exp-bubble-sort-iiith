@@ -2,12 +2,12 @@
 <img src="images/comparison.png"/>
 
 ### Comparison with other sorting algorithms
-| Algorithm Sort  |Algorithm Average   | Time Best  | Time Worst 	   | Features Space  |
+| Algorithm | Average Time | Best Time | Worst Time | Extra Space |
 |---|---|---|---|---|
-| Bubble Sort|O(n<sup>2</sup>)|O(n<sup>2</sup>)|O(n<sup>2</sup>)|Constant|
-|Modified Bubble Sort|O(n<sup>2</sup>)|O(n)|O(n<sup>2</sup>)|Constant|
-| Selection Sort|O(n<sup>2</sup>)|O(n<sup>2</sup>)|O(n<sup>2</sup>)|Constant|
-| Insertion Sort|O(n<sup>2</sup>)|O(n)|O(n<sup>2</sup>)|Constant|
-| Heap Sort|O(n*log(n))|O(n*log(n))|O(n*log(n))|Constant|
-| Merge Sort|O(n*log(n))|O(n*log(n))|O(n*log(n))|Depends|
-| Quick Sort|O(n*log(n))| O(n*log(n))|O(n<sup>2</sup>)|Constant|
+| Bubble Sort|O(n<sup>2</sup>)|O(n<sup>2</sup>)|O(n<sup>2</sup>)|O(1)|
+|Optimized Bubble Sort|O(n<sup>2</sup>)|O(n)|O(n<sup>2</sup>)|O(1)|
+| Selection Sort|O(n<sup>2</sup>)|O(n<sup>2</sup>)|O(n<sup>2</sup>)|O(1)|
+| Insertion Sort|O(n<sup>2</sup>)|O(n)|O(n<sup>2</sup>)|O(1)|
+| Heap Sort|O(n*log(n))|O(n*log(n))|O(n*log(n))|O(1)|
+| Merge Sort|O(n*log(n))|O(n*log(n))|O(n*log(n))|O(n)|
+| Quick Sort|O(n*log(n))| O(n*log(n))|O(n<sup>2</sup>)|O(log(n)) on average for the recursion stack|
