@@ -19,8 +19,8 @@ In Bubble Sort, we take the simplest possible approach to sort an array.
 
 Let's take note of a few important observations :
 
-- If we start from the first index and keep comparing the i<sup>th</sup> and (i+1)<sup>th</sup> element (where i varies from 1<sup>th</sup> to the second last index), at the end of one iteration, we see that the greatest element in the entire array has reached the last position.
-- This is because no matter where the greatest element was, it gets swapped repeatedly to reach it's correct position. Refer to the picture below!
+- If we start from the first index and keep comparing the i<sup>th</sup> and (i+1)<sup>th</sup> element (where i goes from the first index to the second last index), at the end of one iteration, we see that the greatest element in the entire array has reached the last position.
+- This is because no matter where the greatest element was, it gets swapped repeatedly to reach its correct position. Refer to the picture below!
 - Similarly, if we do a second iteration, we will end up with the second greatest element in the second last position.
 
 ### Step by Step Process for One Iteration

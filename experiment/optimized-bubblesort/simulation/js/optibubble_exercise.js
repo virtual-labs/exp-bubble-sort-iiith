@@ -58,6 +58,9 @@ function clickedReset() {
   bubble_artefact.counter = 0;
   bubble_artefact.swaps = 0;
   bubble_artefact.minimum = 0;
+  bubble_artefact.done = false;
+  for (var i = 0; i < bubble_artefact.numOfCards; i++)
+    bubble_artefact.card[i].style.backgroundColor = "#288ec8";
   document.getElementById("ins").innerHTML = "";
   document.getElementById("textbox").value = "";
   document.getElementById("textbox1").value = "";
@@ -116,29 +119,43 @@ function swap(i, j) {
 }
 
 function opti_bubble() {
-  if (
-    bubble_artefact.iterator1 >= bubble_artefact.end &&
-    !bubble_artefact.finished
-  ) {
-    clearInterval(bubble_artefact.interval);
-    bubble_artefact.interval = 0;
-    bubble_artefact.counter++;
-    document.getElementById("next").style.backgroundColor = "#288ec8";
-    document.getElementById("next").disabled = false;
-    document.getElementById("ins").innerHTML =
-      "Iterations completed: " + bubble_artefact.counter;
-  }
-
   if (bubble_artefact.iterator1 < bubble_artefact.end) {
     bubble_artefact.iterator1++;
     bubble_artefact.iterator2++;
-  } else {
-    bubble_artefact.iterator1 = 0;
-    bubble_artefact.iterator2 = 1;
+    return;
   }
+  // End of an iteration (pass): stop and wait for "Run an iteration".
+  clearInterval(bubble_artefact.interval);
+  bubble_artefact.interval = 0;
+  bubble_artefact.counter++;
+  // The last compared position now holds its final value.
+  bubble_artefact.card[bubble_artefact.end + 1].style.backgroundColor = "grey";
+  if (bubble_artefact.finished || bubble_artefact.end == 0) {
+    // No swaps in this pass (or no pairs left): the array is sorted.
+    bubble_artefact.done = true;
+    for (var n = 0; n < bubble_artefact.numOfCards; n++)
+      bubble_artefact.card[n].style.backgroundColor = "grey";
+    document.getElementById("next").style.backgroundColor = "grey";
+    document.getElementById("next").disabled = true;
+    document.getElementById("ins").innerHTML =
+      "Iterations completed: " +
+      bubble_artefact.counter +
+      ". The array is sorted, so no more iterations are needed.";
+    return;
+  }
+  // Optimised Bubble Sort: the next pass skips the sorted end of the array.
+  bubble_artefact.end--;
+  bubble_artefact.finished = true;
+  bubble_artefact.iterator1 = 0;
+  bubble_artefact.iterator2 = 1;
+  document.getElementById("next").style.backgroundColor = "#288ec8";
+  document.getElementById("next").disabled = false;
+  document.getElementById("ins").innerHTML =
+    "Iterations completed: " + bubble_artefact.counter;
 }
 
 function next_step() {
+  if (bubble_artefact.done) return;
   document.getElementById("ins").innerHTML =
     "Iterations completed: " + bubble_artefact.counter;
   if (bubble_artefact.interval == 0) {
@@ -196,8 +213,27 @@ function makeQuestion() {
       bubble_artefact.numOfCards - bubble_artefact.rand_num
     ];
 
-  // Fix: For bubble sort, k iterations are needed to determine kth largest element
-  bubble_artefact.answer2 = bubble_artefact.rand_num;
+  // After k passes the k largest elements are in place. If the array becomes
+  // sorted earlier, the optimised algorithm stops after fewer passes.
+  bubble_artefact.answer2 = Math.min(bubble_artefact.rand_num, passesNeeded());
+}
+
+// Number of passes the optimised Bubble Sort makes on the original array.
+function passesNeeded() {
+  var a = bubble_artefact.copy_reset.slice();
+  var passes = 0;
+  for (var end = a.length - 2; end >= 0; end--) {
+    passes++;
+    var swapped = false;
+    for (var i = 0; i <= end; i++) {
+      if (a[i] > a[i + 1]) {
+        var t = a[i]; a[i] = a[i + 1]; a[i + 1] = t;
+        swapped = true;
+      }
+    }
+    if (!swapped) break;
+  }
+  return passes;
 }
 
 function checkAnswer() {
@@ -226,14 +262,6 @@ function checkAnswer() {
     return;
   }
 
-  // Debug logging (remove in production)
-  console.log("User answers:", userAnswer1, userAnswer2);
-  console.log(
-    "Correct answers:",
-    bubble_artefact.answer1,
-    bubble_artefact.answer2
-  );
-
   // Check answers
   if (
     userAnswer1 === bubble_artefact.answer1 &&
@@ -248,13 +276,12 @@ function checkAnswer() {
     document.getElementById("submit").style.backgroundColor = "grey";
     document.getElementById("reset").style.backgroundColor = "grey";
   } else {
+    // Say which part is wrong without giving the answer away.
+    var parts = [];
+    if (userAnswer1 !== bubble_artefact.answer1) parts.push("the difference");
+    if (userAnswer2 !== bubble_artefact.answer2) parts.push("the number of iterations");
     document.getElementById("ins").innerHTML =
-      "WRONG ANSWER. Expected: Difference=" +
-      bubble_artefact.answer1 +
-      ", Iterations=" +
-      bubble_artefact.answer2;
-    document.getElementById("next").disabled = true;
-    document.getElementById("next").style.backgroundColor = "grey";
+      "WRONG ANSWER. Check " + parts.join(" and ") + ", then try again.";
   }
 }
 
@@ -267,6 +294,7 @@ function start_sort() {
   bubble_artefact.card = document.querySelectorAll(".card");
   bubble_artefact.action = 1;
   bubble_artefact.finished = true;
+  bubble_artefact.done = false;
   bubble_artefact.comparisons = 0;
   bubble_artefact.swaps = 0;
   bubble_artefact.fn_name = "opti_bubble";

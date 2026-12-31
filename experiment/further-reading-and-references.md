@@ -5,7 +5,7 @@ You can explore more about Bubble Sort Experiment through following resources:
 **Useful Links :**
 
    - [Coding implementation of Bubble Sort](https://www.geeksforgeeks.org/bubble-sort/)
-   - [Bubble Sort Visualization](https://visualgo.net/bn/sorting?slide=1)
+   - [Bubble Sort Visualization](https://visualgo.net/en/sorting?slide=1)
 
 **Quizzes :**
 
