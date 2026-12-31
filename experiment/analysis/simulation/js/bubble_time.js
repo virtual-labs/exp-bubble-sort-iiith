@@ -67,10 +67,12 @@ function randomise()
     }else
     if(bubble_artefact.randomcounter == 1)
     {
-      var ran = Math.floor(Math.random() * 400 + 400);
-      bubble_artefact.num[0] = ran;
-      for (var i = 1; i < bubble_artefact.numOfCards; i++)
-        bubble_artefact.num[i] = bubble_artefact.num[i-1] - Math.floor(Math.random() * 90 + 10);
+      // Build an increasing array and fill it in from the end, so every value
+      // stays positive (subtracting from a start value could go below zero).
+      var ran = Math.floor(Math.random() * 90 + 10);
+      bubble_artefact.num[bubble_artefact.numOfCards-1] = ran;
+      for (var i = bubble_artefact.numOfCards-2; i >= 0; i--)
+        bubble_artefact.num[i] = bubble_artefact.num[i+1] + Math.floor(Math.random() * 90 + 10);
     }
     bubble_artefact.card = document.querySelectorAll('.card');
   for(var i=0;i<bubble_artefact.numOfCards;i++)
@@ -145,7 +147,9 @@ function opti_bubble()
   }
   else
   {
-    if(bubble_artefact.finished)
+    // End of a pass. Stop when the pass made no swaps, or when the pass just
+    // finished was the last one (before, one extra comparison was counted).
+    if(bubble_artefact.finished || bubble_artefact.end == 0)
     {
       if(document.getElementById("interval").value != 100)
       {

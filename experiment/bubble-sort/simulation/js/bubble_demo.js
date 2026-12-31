@@ -13,6 +13,7 @@ class Bubble_sort{
     this.operation = "";
     this.interval = 0;
     this.num = [];
+    this.passes = 0;
   };
 };
 let bubble_artefact = new Bubble_sort();
@@ -102,14 +103,17 @@ function bubble()
   }
   else
   {
-    if(bubble_artefact.finished)
+    // End of a pass. Regular Bubble Sort always makes N-1 complete passes;
+    // stopping early is the optimisation shown in the Optimized Bubble Sort section.
+    bubble_artefact.passes++;
+    if(bubble_artefact.passes == bubble_artefact.numOfCards - 1)
     {
       if(document.getElementById("interval").value != 100)
       {
         clearInterval(bubble_artefact.interval);
         bubble_artefact.interval = 0;
       }
-      document.getElementById("ins").innerHTML = "<h3>The sort is complete - there were " + bubble_artefact.comparisons + " comparisons and " + bubble_artefact.swaps + " swaps.</h3>";
+      document.getElementById("ins").innerHTML = "<h3>The sort is complete - there were " + bubble_artefact.comparisons + " comparisons and " + bubble_artefact.swaps + " swaps in " + bubble_artefact.passes + " passes.</h3>";
       document.getElementById("next").style.backgroundColor = "grey";
       document.getElementById("next").disabled = true;
       document.getElementById("pause").style.backgroundColor = "grey";
@@ -118,7 +122,6 @@ function bubble()
     }
     else
     {
-      bubble_artefact.finished = true;
       bubble_artefact.iterator1 = 0;
       bubble_artefact.iterator2 = 1;
     }
@@ -168,6 +171,7 @@ function start_sort()
   bubble_artefact.finished = true;
   bubble_artefact.comparisons = 0;
   bubble_artefact.swaps = 0;
+  bubble_artefact.passes = 0;
   bubble_artefact.fn_name = "bubble"
   
   bubble_artefact.iterator1 = 0;

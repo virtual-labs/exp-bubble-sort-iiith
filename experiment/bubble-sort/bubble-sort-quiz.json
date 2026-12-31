@@ -38,17 +38,17 @@
     {
       "question": "3. Consider the following array: <br>A = [9, -1, -10, 9*, 2]<br>Here, '*' distinguishes the two 9s so that their relative order can be tracked while sorting. Which of the following represents the sequence of arrays after successive complete passes of Bubble Sort in ascending order?",
       "answers": {
-        "a": "[9, -1, -10, 9*, 2] → [-1, -10, 9, 2, 9*] → [-10, -1, 2, 9, 9*] → [-10, -1, 2, 9, 9*] → [-10, -1, 2, 9, 9*]",
+        "a": "[9, -1, -10, 9*, 2] → [9, -1, -10, 2, 9*] → [-1, -10, 9, 2, 9*] → [-1, -10, 2, 9, 9*] → [-10, -1, 2, 9, 9*]",
         "b": "[9, -1, -10, 9*, 2] → [-1, -10, 9*, 2, 9] → [-10, -1, 2, 9, 9*] → [-10, -1, 2, 9*, 9] → [-10, -1, 2, 9, 9*]",
         "c": "[9, -1, -10, 9*, 2] → [-1, -10, 2, 9, 9*] → [-10, -1, 2, 9, 9*] → [-10, -1, 2, 9, 9*] → [-10, -1, 2, 9, 9*]",
-        "d": "[9, -1, -10, 9*, 2] → [9, -1, -10, 2, 9*] → [-1, -10, 9, 2, 9*] → [-1, -10, 2, 9, 9*] → [-10, -1, 2, 9, 9*]"
+        "d": "[9, -1, -10, 9*, 2] → [-1, -10, 9, 2, 9*] → [-10, -1, 2, 9, 9*] → [-10, -1, 2, 9, 9*] → [-10, -1, 2, 9, 9*]"
       },
       "correctAnswer": "d",
       "explanations": {
-        "a": "Incorrect. The sequence does not correctly show the array after each complete pass; its first transition does not match the adjacent comparisons performed by Bubble Sort.",
+        "a": "Incorrect. [9, -1, -10, 2, 9*] cannot be the result of a complete first pass: 9 is larger than -1 and -10, so it would already have moved past them.",
         "b": "Incorrect. The sequence changes the relative order of the two equal 9s, which is inconsistent with stable Bubble Sort when equal elements are not swapped.",
         "c": "Incorrect. The sequence skips an intermediate state that occurs during the first complete pass.",
-        "d": "Correct. Each transition follows the adjacent comparisons of a complete ascending pass, and the two equal 9s remain in their original relative order."
+        "d": "Correct. The first pass gives [-1, -10, 9, 2, 9*] (9 stops at the equal 9*, which then moves past 2), the second gives [-10, -1, 2, 9, 9*], and the last two passes make no swaps. The two 9s keep their original order."
       },
       "difficulty": "advanced"
     },

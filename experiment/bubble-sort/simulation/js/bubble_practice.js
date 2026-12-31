@@ -81,25 +81,29 @@ function swap(i, j) {
 
 // var n = 0
 
+// Regular Bubble Sort makes N-1 complete passes over the array (stopping
+// early is the optimisation in the next section), so the practice follows all
+// of them instead of ending as soon as the array happens to be sorted.
 function bubble() {
-  for (var i = 1; i < bubble_artefact.numOfCards; i++) {
-    if (eval(bubble_artefact.card[i - 1].innerHTML) > eval(bubble_artefact.card[i].innerHTML)) {
-      if (bubble_artefact.iterator1 < bubble_artefact.numOfCards - 2) {
-        bubble_artefact.iterator1++
-        bubble_artefact.iterator2++
-      } else {
-        bubble_artefact.iterator1 = 0
-        bubble_artefact.iterator2 = 1
-      }
-      return
-    }
+  if (bubble_artefact.iterator1 < bubble_artefact.numOfCards - 2) {
+    bubble_artefact.iterator1++
+    bubble_artefact.iterator2++
+    return
   }
+  bubble_artefact.passes++
+  if (bubble_artefact.passes < bubble_artefact.numOfCards - 1) {
+    bubble_artefact.iterator1 = 0
+    bubble_artefact.iterator2 = 1
+    return
+  }
+  bubble_artefact.done = true
     // if (bubble_artefact.iterator1 < bubble_artefact.numOfCards - 2) {
     //   bubble_artefact.iterator1++
     //   bubble_artefact.iterator2++
     // } else {
     // if (bubble_artefact.finished) {
-    document.getElementById('ins').innerHTML = '<h3>The sort is complete</h3>'
+    document.getElementById('ins').innerHTML =
+      '<h3>The sort is complete</h3><p>All ' + bubble_artefact.passes + ' passes have been made.</p>'
     document.getElementById('next').style.backgroundColor = 'grey'
     document.getElementById('next').disabled = true
     document.getElementById('swap').style.backgroundColor = 'grey'
@@ -119,7 +123,10 @@ function check_swap() {
     swap(bubble_artefact.iterator1, bubble_artefact.iterator2)
     document.getElementById('ins').innerHTML = 'Correct!'
     window[bubble_artefact.fn_name]()
-    compare(bubble_artefact.iterator1, bubble_artefact.iterator2)
+    if (!bubble_artefact.done) {
+      compare(bubble_artefact.iterator1, bubble_artefact.iterator2)
+      showPass()
+    }
   } else document.getElementById('ins').innerHTML = 'Incorrect, Think again!'
   // if (n != bubble_artefact.numOfCards - 1) bubble_artefact.finished = false
   // else bubble_artefact.finished = true
@@ -133,10 +140,18 @@ function check_next() {
   else {
     document.getElementById('ins').innerHTML = 'Correct!'
     window[bubble_artefact.fn_name]()
-    compare(bubble_artefact.iterator1, bubble_artefact.iterator2)
+    if (!bubble_artefact.done) {
+      compare(bubble_artefact.iterator1, bubble_artefact.iterator2)
+      showPass()
+    }
   }
   // if (n != bubble_artefact.numOfCards - 1) bubble_artefact.finished = false
   // else bubble_artefact.finished = true
+}
+
+function showPass() {
+  document.getElementById('ins').innerHTML +=
+    '<p>Pass ' + (bubble_artefact.passes + 1) + ' of ' + (bubble_artefact.numOfCards - 1) + '</p>'
 }
 
 function start_sort() {
@@ -146,12 +161,16 @@ function start_sort() {
   bubble_artefact.finished = true
   bubble_artefact.comparisons = 0
   bubble_artefact.swaps = 0
+  bubble_artefact.passes = 0
+  bubble_artefact.done = false
   bubble_artefact.fn_name = 'bubble'
 
   bubble_artefact.iterator1 = 0
   bubble_artefact.iterator2 = 1
   bubble_artefact.operation = 'Swap'
   compare(bubble_artefact.iterator1, bubble_artefact.iterator2)
+  document.getElementById('ins').innerHTML = ''
+  showPass()
 
   document.getElementById('swap').style.visibility = 'visible'
   document.getElementById('next').style.visibility = 'visible'

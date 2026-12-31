@@ -39,16 +39,16 @@
       "question": "3. How does the optimized Bubble Sort algorithm check whether it can stop early because the array is already sorted?",
       "answers": {
         "a": "It runs an additional complete pass before checking the array.",
-        "b": "It checks whether any swaps occurred during the current pass.",
+        "b": "It cannot stop early.",
         "c": "It assumes that the array is sorted after N - 1 comparisons.",
-        "d": "It cannot stop early."
+        "d": "It checks whether any swaps occurred during the current pass."
       },
-      "correctAnswer": "b",
+      "correctAnswer": "d",
       "explanations": {
         "a": "Incorrect. The optimization uses information from the current pass rather than requiring a separate checking pass.",
-        "b": "Correct. A flag can record whether any swap occurred during the pass. If no swap occurs, the array is already sorted and the algorithm can stop.",
+        "b": "Incorrect. Early termination is the main optimization introduced by this version of Bubble Sort.",
         "c": "Incorrect. The algorithm does not determine sortedness solely from reaching a fixed number of comparisons.",
-        "d": "Incorrect. Early termination is the main optimization introduced by this version of Bubble Sort."
+        "d": "Correct. A flag can record whether any swap occurred during the pass. If no swap occurs, the array is already sorted and the algorithm can stop."
       },
       "difficulty": "intermediate"
     },
@@ -123,19 +123,19 @@
     {
       "question": "8. Which variable or mechanism is commonly used in an optimized Bubble Sort implementation to detect whether a pass made any swaps?",
       "answers": {
-        "a": "A boolean swap flag",
+        "a": "A recursion stack containing every element",
         "b": "A second copy of the entire array",
         "c": "A binary-search tree",
-        "d": "A recursion stack containing every element"
+        "d": "A boolean swap flag"
       },
-      "correctAnswer": "a",
+      "correctAnswer": "d",
       "explanations": {
-        "a": "Correct. A boolean flag can be reset at the start of each pass and set when a swap occurs.",
+        "a": "Incorrect. Storing every element on a recursion stack is unnecessary for this iterative optimization.",
         "b": "Incorrect. A full copy of the array is unnecessary for detecting whether a swap occurred.",
         "c": "Incorrect. A binary-search tree is not needed for this Bubble Sort optimization.",
-        "d": "Incorrect. Storing every element on a recursion stack is unnecessary for this iterative optimization."
+        "d": "Correct. A boolean flag can be reset at the start of each pass and set when a swap occurs."
       },
-      "difficulty": "advanced"
+      "difficulty": "intermediate"
     },
     {
       "question": "9. If an optimized Bubble Sort is applied to a reverse-sorted array of N elements, which statement is generally true?",
